@@ -14,12 +14,12 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render the composed sections', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Hello, ip-address-tracker-angular',
-    );
+    expect(compiled.querySelector('app-search-form')).toBeTruthy();
+    expect(compiled.querySelector('app-info-card')).toBeTruthy();
+    expect(compiled.querySelector('app-ip-map')).toBeTruthy();
   });
 });
