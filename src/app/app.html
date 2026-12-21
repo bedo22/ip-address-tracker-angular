@@ -1,8 +1,27 @@
-<header>
-  <h1>IP Address Tracker</h1>
-  <app-search-form />
-</header>
-<main>
-  <app-info-card />
-  <app-ip-map />
-</main>
+<div class="flex min-h-svh flex-col">
+  <header class="header-pattern relative px-6 pt-6.5 pb-39.25 md:pt-8 md:pb-32">
+    <h1
+      class="mb-7.25 text-center text-2xl leading-7.5 font-medium text-white md:mb-6.5 md:text-3xl md:leading-9"
+    >
+      IP Address Tracker
+    </h1>
+    <app-search-form />
+  </header>
+
+  <main class="relative flex flex-1 flex-col">
+    <div
+      class="absolute inset-x-6 top-0 z-10 mx-auto -mt-32 max-w-277.5 md:-mt-20 lg:mt-0 lg:-translate-y-1/2"
+    >
+      <app-info-card />
+    </div>
+    <div class="relative z-0 flex min-h-0 flex-1 flex-col">
+      <app-ip-map />
+    </div>
+  </main>
+
+  <footer class="text-muted-foreground px-4 py-2 text-center text-xs">
+    Challenge by
+    <a href="https://www.frontendmentor.io?ref=challenge" class="underline">Frontend Mentor</a>.
+    Coded by <a href="https://github.com/bedo22" class="underline">Abdelrahman khaled</a>.
+  </footer>
+</div>
