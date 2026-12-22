@@ -8,6 +8,10 @@
 
 # Node
 /node_modules
+
+# Local environment (real API key) — example template stays tracked
+/src/environments/environment.ts
+/src/environments/environment.prod.ts
 npm-debug.log
 yarn-error.log
 
