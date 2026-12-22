@@ -8,7 +8,6 @@ import { SearchForm } from './search-form/search-form';
 @Component({
   imports: [SearchForm, InfoCard, IpMap],
   selector: 'app-root',
-  styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App implements OnInit {

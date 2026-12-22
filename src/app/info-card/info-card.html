@@ -1,1 +1,27 @@
-<p>info-card works!</p>
+<div hlmCard>
+  <dl class="flex flex-col gap-4.5 text-center lg:flex-row lg:gap-0 lg:text-left">
+    @for (field of fields; track field.term; let i = $index) {
+      <div
+        class="flex flex-1 flex-col gap-0.75 lg:gap-3"
+        [class.info-separator]="i > 0"
+        [class.info-separator--left]="i === 1"
+        [class.info-separator--center]="i === 2"
+        [class.info-separator--right]="i === 3"
+        [class.lg:pl-4.25]="i === 1"
+        [class.lg:pl-8.25]="i === 2"
+        [class.lg:pl-12.25]="i === 3"
+      >
+        <dt
+          class="text-[11px] font-bold tracking-normal text-gray-400 uppercase lg:text-xs lg:tracking-[0.1em]"
+        >
+          {{ field.term }}
+        </dt>
+        <dd
+          class="m-0 text-[20px] leading-[30px] font-medium [overflow-wrap:anywhere] text-gray-950 lg:max-w-[210px] lg:text-[26px]"
+        >
+          {{ field.value }}
+        </dd>
+      </div>
+    }
+  </dl>
+</div>
