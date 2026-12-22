@@ -1,4 +1,13 @@
-import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 
 import { HlmButton } from '../ui/button/src';
 import { HlmInput } from '../ui/input/src';
@@ -11,6 +20,8 @@ import { parseSearchInput } from '../../lib/search-input';
   templateUrl: './search-form.html',
 })
 export class SearchForm implements OnInit, OnDestroy {
+  @ViewChild('queryInput') private readonly queryInput?: ElementRef<HTMLInputElement>;
+
   private readonly lookup = inject(IpLookup);
   private placeholderQuery: MediaQueryList | null = null;
   private readonly onPlaceholderChange = (): void => {
@@ -52,6 +63,7 @@ export class SearchForm implements OnInit, OnDestroy {
     const parsed = parseSearchInput(this.draft());
     if (!parsed.ok) {
       this.showValidation(parsed);
+      this.queryInput?.nativeElement.focus();
       return;
     }
     this.validationError.set(null);
