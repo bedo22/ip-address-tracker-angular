@@ -5,7 +5,6 @@ import { HlmCard } from '../ui/card/src';
 @Component({
   imports: [HlmCard],
   selector: 'app-info-card',
-  styleUrl: './info-card.css',
   templateUrl: './info-card.html',
 })
 export class InfoCard {

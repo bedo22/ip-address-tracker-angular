@@ -8,7 +8,6 @@ import { parseSearchInput } from '../../lib/search-input';
 @Component({
   imports: [HlmInput, HlmButton],
   selector: 'app-search-form',
-  styleUrl: './search-form.css',
   templateUrl: './search-form.html',
 })
 export class SearchForm implements OnInit, OnDestroy {
