@@ -1,6 +1,7 @@
 import { Service, signal } from '@angular/core';
 
-import type { IpifyResponse } from '../lib/ipify';
+import { lookup, type IpifyResponse } from '../lib/ipify';
+import { toUserErrorMessage } from '../lib/user-error';
 
 @Service()
 export class IpLookup {
@@ -13,15 +14,31 @@ export class IpLookup {
   private readonly errorState = signal<string | null>(null);
   readonly lookupError = this.errorState.asReadonly();
 
-  loadVisitorIp(): void {
-    // A4: initial visitor-IP lookup via lib/ipify lookup().
+  loadVisitorIp(signal?: AbortSignal): Promise<void> {
+    return this.run(undefined, signal);
   }
 
-  search(_target?: string): void {
-    // A4: targeted lookup via lib/ipify lookup().
+  search(target?: string): Promise<void> {
+    return this.run(target);
   }
 
   clearLookupError(): void {
     this.errorState.set(null);
+  }
+
+  private async run(target?: string, signal?: AbortSignal): Promise<void> {
+    this.errorState.set(null);
+    this.loadingState.set(true);
+    try {
+      const data = await lookup(target, signal);
+      this.resultState.set(data);
+    } catch (error) {
+      if (signal?.aborted) return;
+      this.errorState.set(
+        toUserErrorMessage({ error, target, hasResult: this.resultState() !== null }),
+      );
+    } finally {
+      if (!signal?.aborted) this.loadingState.set(false);
+    }
   }
 }

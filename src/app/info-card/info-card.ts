@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 
+import { IpLookup } from '../ip-lookup';
 import { HlmCard } from '../ui/card/src';
+import { toInfoFields } from '../../lib/format-info';
 
 @Component({
   imports: [HlmCard],
@@ -8,11 +10,7 @@ import { HlmCard } from '../ui/card/src';
   templateUrl: './info-card.html',
 })
 export class InfoCard {
-  // Static Figma sample values for A3; A4 binds the lookup service result instead.
-  protected readonly fields = [
-    { term: 'IP Address', value: '192.212.174.101' },
-    { term: 'Location', value: 'Brooklyn, NY 10001' },
-    { term: 'Timezone', value: 'UTC -05:00' },
-    { term: 'ISP', value: 'SpaceX Starlink' },
-  ];
+  private readonly lookup = inject(IpLookup);
+
+  protected readonly fields = computed(() => toInfoFields(this.lookup.result()));
 }
