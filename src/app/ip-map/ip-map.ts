@@ -20,6 +20,7 @@ const ZOOM_MAX = 19;
   imports: [],
   selector: 'app-ip-map',
   templateUrl: './ip-map.html',
+  host: { class: 'flex min-h-0 flex-1 flex-col' },
 })
 export class IpMap implements OnDestroy {
   @ViewChild('mapContainer') private readonly container?: ElementRef<HTMLDivElement>;
