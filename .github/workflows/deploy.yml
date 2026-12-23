@@ -29,6 +29,14 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Generate production environment
+        env:
+          IPIFY_API_KEY: ${{ secrets.IPIFY_API_KEY }}
+        run: |
+          mkdir -p src/environments
+          printf 'export const environment = { apiKey: "%s" as string } as const;\n' "$IPIFY_API_KEY" > src/environments/environment.prod.ts
+          cp src/environments/environment.prod.ts src/environments/environment.ts
+
       - run: pnpm run build
 
       - uses: actions/configure-pages@v5
