@@ -37,7 +37,7 @@ jobs:
           printf 'export const environment = { apiKey: "%s" as string } as const;\n' "$IPIFY_API_KEY" > src/environments/environment.prod.ts
           cp src/environments/environment.prod.ts src/environments/environment.ts
 
-      - run: pnpm run build
+      - run: pnpm exec ng build --base-href=/ip-address-tracker-angular/
 
       - uses: actions/configure-pages@v5
 

@@ -1,4 +1,4 @@
-import { IpifyRequestError } from "./ipify"
+import { IpifyRequestError } from './ipify';
 
 /**
  * Translate a lookup failure into the single contextual message shown under
@@ -12,18 +12,20 @@ export function toUserErrorMessage({
   target,
   hasResult,
 }: {
-  error: unknown
-  target?: string
-  hasResult: boolean
+  error: unknown;
+  target?: string;
+  hasResult: boolean;
 }): string {
-  const context = target ? `Couldn't load results for "${target}".` : "Couldn't load your location."
+  const context = target
+    ? `Couldn't load results for "${target}".`
+    : "Couldn't load your location.";
 
-  let cause = ""
+  let cause = '';
   if (error instanceof IpifyRequestError && error.status === 429) {
-    cause = "Too many requests right now — wait a moment and try again. "
+    cause = 'Too many requests right now — wait a moment and try again. ';
   } else if (error instanceof TypeError) {
-    cause = "No internet connection — check your connection and try again. "
+    cause = 'No internet connection — check your connection and try again. ';
   }
 
-  return cause + context + (hasResult ? " Still showing the last successful result." : "")
+  return cause + context + (hasResult ? ' Still showing the last successful result.' : '');
 }

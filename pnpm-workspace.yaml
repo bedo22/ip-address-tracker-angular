@@ -4,5 +4,7 @@ packages:
 allowBuilds:
   '@parcel/watcher': false
   esbuild: false
+  lefthook: true
   lmdb: false
   msgpackr-extract: false
+  nx: true

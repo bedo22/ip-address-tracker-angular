@@ -1,0 +1,52 @@
+name: CI
+
+# Verification only. Runs on every pull request and on pushes to main, but
+# never deploys — deploy.yml owns the Pages release. Keeping them separate means
+# a pull request can fail loudly without ever touching the live site.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # config.ts imports environments/environment.ts, which is gitignored.
+      # Generate both files from the secret so build and tests can compile.
+      - name: Generate environments
+        env:
+          IPIFY_API_KEY: ${{ secrets.IPIFY_API_KEY }}
+        run: |
+          mkdir -p src/environments
+          printf 'export const environment = { apiKey: "%s" as string } as const;\n' "${IPIFY_API_KEY:-ci-dummy-key}" > src/environments/environment.prod.ts
+          cp src/environments/environment.prod.ts src/environments/environment.ts
+
+      - run: pnpm run format:check
+
+      - run: pnpm run lint
+
+      - run: pnpm run build
+
+      - run: pnpm test --no-watch
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - run: pnpm run test:e2e

@@ -1,4 +1,5 @@
 import {
+  AfterViewInit,
   Component,
   ElementRef,
   OnDestroy,
@@ -22,7 +23,7 @@ const ZOOM_MAX = 19;
   templateUrl: './ip-map.html',
   host: { class: 'flex min-h-0 flex-1 flex-col' },
 })
-export class IpMap implements OnDestroy {
+export class IpMap implements AfterViewInit, OnDestroy {
   @ViewChild('mapContainer') private readonly container?: ElementRef<HTMLDivElement>;
 
   private readonly lookup = inject(IpLookup);
@@ -102,7 +103,10 @@ export class IpMap implements OnDestroy {
 // finite numbers may reach Leaflet — mirrors the guard in React's App.tsx.
 function coordinatesOf(response: IpifyResponse): { lat: number; lng: number } | null {
   const { lat, lng } = response.location ?? {};
-  return typeof lat === 'number' && typeof lng === 'number' && Number.isFinite(lat) && Number.isFinite(lng)
+  return typeof lat === 'number' &&
+    typeof lng === 'number' &&
+    Number.isFinite(lat) &&
+    Number.isFinite(lng)
     ? { lat, lng }
     : null;
 }

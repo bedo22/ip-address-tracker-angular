@@ -8,6 +8,8 @@
 
 # Node
 /node_modules
+/test-results/
+/playwright-report/
 
 # Local environment (real API key) — example template stays tracked
 /src/environments/environment.ts

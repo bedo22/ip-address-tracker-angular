@@ -1,20 +1,20 @@
-import { config } from "../config"
+import { config } from '../config';
 
 export interface IpifyLocation {
-  country?: string
-  region?: string
-  city?: string
-  lat?: number
-  lng?: number
-  postalCode?: string
-  timezone?: string
+  country?: string;
+  region?: string;
+  city?: string;
+  lat?: number;
+  lng?: number;
+  postalCode?: string;
+  timezone?: string;
 }
 
 export interface IpifyResponse {
-  ip?: string
-  location?: IpifyLocation
-  isp?: string
-  as?: { name?: string }
+  ip?: string;
+  location?: IpifyLocation;
+  isp?: string;
+  as?: { name?: string };
 }
 
 /**
@@ -24,12 +24,12 @@ export interface IpifyResponse {
  * `fetch` instead and carry no status.
  */
 export class IpifyRequestError extends Error {
-  readonly status: number
+  readonly status: number;
 
   constructor(status: number) {
-    super(`IPify request failed: ${status}`)
-    this.name = "IpifyRequestError"
-    this.status = status
+    super(`IPify request failed: ${status}`);
+    this.name = 'IpifyRequestError';
+    this.status = status;
   }
 }
 
@@ -46,21 +46,21 @@ export class IpifyRequestError extends Error {
  *   initial load when the component unmounts.
  */
 export async function lookup(target?: string, signal?: AbortSignal): Promise<IpifyResponse> {
-  const url = new URL(config.ipifyBaseUrl)
-  url.searchParams.set("apiKey", config.apiKey)
+  const url = new URL(config.ipifyBaseUrl);
+  url.searchParams.set('apiKey', config.apiKey);
 
-  if (target !== undefined && target.trim() !== "") {
-    const query = target.trim()
+  if (target !== undefined && target.trim() !== '') {
+    const query = target.trim();
     url.searchParams.set(
-      /^[\d.]+$/.test(query) || query.includes(":") ? "ipAddress" : "domain",
+      /^[\d.]+$/.test(query) || query.includes(':') ? 'ipAddress' : 'domain',
       query,
-    )
+    );
   }
 
-  const response = await fetch(url, { signal })
+  const response = await fetch(url, { signal });
   if (!response.ok) {
-    throw new IpifyRequestError(response.status)
+    throw new IpifyRequestError(response.status);
   }
 
-  return (await response.json()) as IpifyResponse
+  return (await response.json()) as IpifyResponse;
 }

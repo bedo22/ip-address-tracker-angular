@@ -17,7 +17,7 @@ export class HlmCard {
   constructor() {
     classes(
       () =>
-        'bg-card text-card-foreground flex flex-col gap-0 rounded-[16px] px-6 py-5 shadow-lg lg:px-8 lg:py-9',
+        'bg-card text-card-foreground flex flex-col gap-0 rounded-[16px] px-6 py-4 shadow-lg lg:px-8 lg:py-9',
     );
   }
 }
