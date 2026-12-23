@@ -4,6 +4,8 @@ A Frontend Mentor challenge built with Angular, TypeScript, Tailwind CSS, Sparta
 
 **Live demo:** https://bedo22.github.io/ip-address-tracker-angular/
 
+![IP Address Tracker — desktop](preview.png)
+
 ## Overview
 
 The app resolves any IP address (IPv4/IPv6) or domain to its location via the IPify Geolocation API (Country + City) and shows the result on an interactive Leaflet/OpenStreetMap map with a custom pin. On load it automatically shows your own public IP location.
