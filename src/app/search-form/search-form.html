@@ -1,46 +1,44 @@
-<search>
-  <form
-    role="search"
-    class="mx-auto flex w-full max-w-138.75"
-    (submit)="$event.preventDefault(); onSubmit()"
+<form
+  role="search"
+  class="mx-auto flex w-full max-w-138.75"
+  (submit)="$event.preventDefault(); onSubmit()"
+>
+  <label for="search" class="sr-only">Search for any IP address or domain</label>
+  <input
+    #queryInput
+    hlmInput
+    id="search"
+    name="q"
+    type="text"
+    inputmode="url"
+    enterkeyhint="search"
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="none"
+    spellcheck="false"
+    [placeholder]="
+      shortPlaceholder() ? 'Search IP or domain' : 'Search for any IP address or domain'
+    "
+    [value]="draft()"
+    [disabled]="isLoading()"
+    [attr.aria-invalid]="validationError() ? true : false"
+    [attr.aria-describedby]="visibleError() ? 'search-error' : null"
+    (input)="onInput($any($event.target).value)"
+    (blur)="onBlur($any($event.target).value)"
+  />
+  <button
+    hlmBtn
+    variant="search"
+    size="search"
+    type="submit"
+    aria-label="Search"
+    [disabled]="isLoading()"
   >
-    <label for="search" class="sr-only">Search for any IP address or domain</label>
-    <input
-      #queryInput
-      hlmInput
-      id="search"
-      name="q"
-      type="text"
-      inputmode="url"
-      enterkeyhint="search"
-      autocomplete="off"
-      autocorrect="off"
-      autocapitalize="none"
-      spellcheck="false"
-      [placeholder]="
-        shortPlaceholder() ? 'Search IP or domain' : 'Search for any IP address or domain'
-      "
-      [value]="draft()"
-      [disabled]="isLoading()"
-      [attr.aria-invalid]="validationError() ? true : false"
-      [attr.aria-describedby]="visibleError() ? 'search-error' : null"
-      (input)="onInput($any($event.target).value)"
-      (blur)="onBlur($any($event.target).value)"
-    />
-    <button
-      hlmBtn
-      variant="search"
-      size="search"
-      type="submit"
-      aria-label="Search"
-      [disabled]="isLoading()"
-    >
-      <img src="assets/icon-arrow.svg" alt="" width="11" height="14" />
-    </button>
-  </form>
-  @if (visibleError(); as error) {
-    <p id="search-error" role="alert" class="mx-auto mt-2 w-full max-w-138.75 text-sm text-white">
-      {{ error }}
-    </p>
-  }
-</search>
+    <img src="assets/icon-arrow.svg" alt="" width="11" height="14" />
+  </button>
+</form>
+@if (visibleError(); as error) {
+  <p id="search-error" role="alert" class="mx-auto mt-2 w-full max-w-138.75 text-sm text-white">
+    {{ error }}
+  </p>
+}

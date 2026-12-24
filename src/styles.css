@@ -95,6 +95,9 @@
   html {
     @apply font-sans;
   }
+  .leaflet-control-attribution a {
+    text-decoration: underline;
+  }
 }
 
 @theme inline {
@@ -123,25 +126,25 @@
   .info-separator::before {
     content: '';
     position: absolute;
-    top: 7px;
-    width: 1px;
-    height: 75px;
+    top: 0.4375rem;
+    width: 0.0625rem;
+    height: 4.6875rem;
     background: var(--color-separator);
     display: none;
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 64rem) {
     .info-separator::before {
       display: block;
     }
   }
   .info-separator--left::before {
-    left: -16px;
+    left: -1rem;
   }
   .info-separator--center::before {
     left: 0;
   }
   .info-separator--right::before {
-    left: 16px;
+    left: 1rem;
   }
 
   @media (min-width: 48rem) {
